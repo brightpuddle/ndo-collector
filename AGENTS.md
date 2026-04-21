@@ -114,3 +114,5 @@ Uses [go-arg](https://github.com/alexflint/go-arg) for structured CLI parsing. A
 3. **Version injection:** The `version` variable in [main.go](cmd/collector/main.go) is set via `-ldflags` during build: `-X main.version=$TAG`.
 
 4. **Dual collection methods:** Binary collector (this codebase) and shell script (`vetr-collector.sh`) must stay in sync. Always run `make_script.py` after modifying `reqs.json`.
+
+Refer to AGENTS.md at the repository root for all project instructions, standards, and workflow guidelines.

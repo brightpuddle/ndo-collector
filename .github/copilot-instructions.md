@@ -1,1 +1,0 @@
-Refer to AGENTS.md at the repository root for all project instructions, standards, and workflow guidelines.
