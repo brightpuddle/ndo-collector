@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   release:
-    if: ${{ github.repository == 'ciscotools/aci-collector' }}
+    if: ${{ github.repository == 'ciscotools/ndo-collector' }}
     runs-on: ubuntu-latest
     steps:
       - name: Secrets
@@ -22,7 +22,7 @@ jobs:
             cx/caf-secrets/BRIGHTPUDDLE_PAT,
             cx/caf-secrets/WEBEX_TOKEN
           url: https://conjur-nonprod.cisco.com
-          username: host/cx/caf-secrets/aci-collector
+          username: host/cx/caf-secrets/ndo-collector
           password: ${{ secrets.SECRET_MANAGER_PASSWORD }}
 
       - name: Checkout
@@ -44,7 +44,7 @@ jobs:
 
       - name: Push to brightpuddle
         run: |
-          REMOTE_URL="https://brightpuddle:${{ steps.secrets.outputs.BRIGHTPUDDLE_PAT }}@github.com/brightpuddle/aci-collector.git"
+          REMOTE_URL="https://brightpuddle:${{ steps.secrets.outputs.BRIGHTPUDDLE_PAT }}@github.com/brightpuddle/ndo-collector.git"
           git push $REMOTE_URL HEAD:main --tags
 
       - name: Release
@@ -61,4 +61,4 @@ jobs:
           webex_token: ${{ steps.secrets.outputs.WEBEX_TOKEN }}
           room_id: c7ff6900-82c8-11f0-be76-29ac7d3d9efc
           template: deploy
-          app_name: "aci-collector"
+          app_name: "ndo-collector"
